@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Turn your 2026 GitHub stats into a 3D trophy, a developer roast and a shareable poster. No login required.">
+<title>DevWrapped 2026 — Your code, wrapped.</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.svg" alt="" width="36" height="36">DevWrapped <small>2026</small></div>
+  <nav>
+    <button id="info"><span>?</span> <b data-zh="使用说明">How it works</b></button>
+    <button id="locale"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><b data-zh="EN">中文</b></button>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div class="kicker"><i></i><span data-zh="2026 · 年度代码回顾">2026 YEAR IN REVIEW</span></div>
+    <h1><span data-zh="你的代码，">Your code,</span><br><em data-zh="年终开箱。">wrapped.</em><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 29 24 5M28 36 52 18M34 51 58 49"/></svg></h1>
+    <p class="summary" data-zh="生成你的 3D 编程奖杯，看看今年的代码暴露了你什么秘密。">Turn your GitHub stats into a 3D trophy and a roast you probably deserve.</p>
+    <div id="modes">
+      <button id="git" aria-pressed="true"><svg viewBox="0 0 24 24" class="git"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.11.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</button>
+      <button id="manual" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg><b data-zh="手动填写">Custom</b></button>
+    </div>
+    <form id="lookup">
+      <label class="username">@<input id="username" aria-label="GitHub username" placeholder="GitHub username" autocomplete="off" autocapitalize="none" maxlength="39" required></label>
+      <button class="primary"><span data-zh="生成我的奖杯">Generate my trophy</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <form id="custom" hidden>
+      <label><span data-zh="昵称">Handle</span><input name="name" maxlength="39" required></label>
+      <label><span data-zh="主力语言">Top language</span><input name="language" maxlength="32" required></label>
+      <label><span data-zh="提交">Commits</span><input name="commits" type="number" min="0" max="999999999" required></label>
+      <label><span data-zh="仓库">Repos</span><input name="repos" type="number" min="0" max="999999999" required></label>
+      <label><span data-zh="获星">Stars</span><input name="stars" type="number" min="0" max="999999999" required></label>
+      <button class="primary" data-zh="查看我的奖杯">View my trophy</button>
+    </form>
+    <div id="message" role="status"></div>
+    <div class="demoLabel" data-zh="或试试演示账号">Or try a demo</div>
+    <div id="demos"></div>
+  </section>
+  <section class="preview" id="preview">
+    <div class="card">
+      <canvas id="sky" width="1200" height="1200" aria-hidden="true"></canvas>
+      <div class="top"><strong id="handle"></strong><span><i></i> DEVWRAPPED / 26</span></div>
+      <div class="stage">
+        <canvas id="art" tabindex="0" aria-label="Rotate trophy with drag or arrow keys"></canvas>
+        <button id="reset" aria-label="Reset rotation" title="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+      </div>
+      <div class="hint"><svg viewBox="0 0 24 24"><path d="M9 17c-10-1-9-9 3-9s14 8 2 9m3-3-3 3 3 3"/></svg><span data-zh="拖动旋转">Drag to rotate</span></div>
+      <div aria-live="polite"><h2></h2><p id="roast"></p></div>
+      <div id="stats"></div>
+    </div>
+    <div class="actions">
+      <div class="download">
+        <button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><b data-zh="下载海报">Download PNG</b></button>
+        <select id="size" aria-label="PNG size"><option value="portrait">1080 × 1350</option><option value="wide">1200 × 630</option></select>
+      </div>
+      <button id="copy"><svg viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 6 6l3-3m2-4 3-3a4 4 0 0 0-6-6l-3 3"/></svg><b data-zh="复制链接">Copy link</b></button>
+    </div>
+    <div id="feedback" role="status"></div>
+    <input hidden id="link" readonly aria-label="Share link">
+  </section>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form>
+  <h3 data-zh="数据与隐私">Behind your trophy</h3>
+  <p data-zh="输入用户名时，浏览器向 GitHub 查询 2026 年公开提交搜索结果，以及最近推送的至多 100 个公开仓库。仓库数、累计获星和最常见主力语言是这批仓库的当前快照。">GitHub mode counts public commit search results authored in 2026. Repo count, lifetime stars and most common primary language are a snapshot of up to 100 most recently pushed public repos.</p>
+  <p data-zh="评语由提交数、仓库数和获星数加权比较生成，仅供娱乐。三个演示账号均为虚构。手填和演示可离线使用。">Weighted commits, repos and stars decide your roast. Just for fun. All three demos are fictional. Demos and custom mode work offline once loaded.</p>
+  <p data-zh="分享链接包含卡面数据和语言，拿到链接的人均可查看。仅填写愿意分享的内容。">The link includes the displayed stats, handle and language. Anyone with it can see them. Only enter details you want to share.</p>
+</dialog>
+</body></html>
